@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Página Inicial - Blog de Receitas</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Bem-vindo ao Blog de Receitas!</h1>
+
+    <% if (usuarioLogado) { %>
+        <p>Olá, <%= usuarioLogado %>! | 
+           <a href="/postar">Postar Receita</a> | 
+           <a href="/receitas">Ver Receitas</a> | 
+           <a href="/logout">Sair</a>
+        </p>
+    <% } else { %>
+        <p>
+           <a href="/cadastro">Cadastrar</a> | 
+           <a href="/login">Login</a> | 
+           <a href="/receitas">Ver Receitas</a>
+        </p>
+    <% } %>
+
+</body>
+</html>

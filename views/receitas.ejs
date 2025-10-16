@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Receitas - Blog de Receitas</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Receitas Publicadas</h1>
+
+    <% if (receitas.length === 0) { %>
+        <p>Nenhuma receita postada ainda.</p>
+    <% } else { %>
+        <% receitas.forEach((r, index) => { %>
+            <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+                <h3><%= r.titulo %> (por <%= r.autor %>)</h3>
+                <p><%= r.descricao %></p>
+
+                <h4>Comentários:</h4>
+                <% if (!r.comentarios) r.comentarios = []; %>
+                <ul>
+                    <% r.comentarios.forEach(c => { %>
+                        <li><strong><%= c.usuario %>:</strong> <%= c.texto %></li>
+                    <% }) %>
+                </ul>
+
+                <% if (usuarioLogado) { %>
+                    <form action="/comentar/<%= index %>" method="POST">
+                        <input type="text" name="comentario" placeholder="Seu comentário" required>
+                        <button type="submit">Comentar</button>
+                    </form>
+                <% } %>
+            </div>
+        <% }) %>
+    <% } %>
+
+    <p><a href="/">Voltar à página inicial</a></p>
+</body>
+</html>
