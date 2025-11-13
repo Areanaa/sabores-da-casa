@@ -2,25 +2,631 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Página Inicial - Blog de Receitas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabores da Casa - Seu Livro de Receitas Digital</title>
     <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --gradient-start: #ffafbd;
+            --gradient-middle: #ffc3a0;
+            --gradient-end: #ffdde1;
+            --text-primary: #2d3748;
+            --text-secondary: #4a5568;
+            --accent: #ff6b95;
+            --accent-dark: #e64c77;
+            --card-bg: rgba(255, 255, 255, 0.98);
+            --card-shadow: rgba(255, 175, 189, 0.15);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-middle), var(--gradient-end));
+            background-size: 300% 300%;
+            background-attachment: fixed;
+            animation: gradientMove 20s ease infinite;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 20px rgba(255, 175, 189, 0.15);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 107, 149, 0.1);
+            color: var(--accent);
+        }
+
+        .nav-link.primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .nav-link.primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 1rem 4rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin: 0 0 1.5rem;
+            background: linear-gradient(to right, var(--accent-dark), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 149, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 149, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text-primary);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 20px var(--card-shadow);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        /* Animations */
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Recent Recipes Section */
+        .recent-recipes {
+            padding: 4rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            margin: 0;
+            background: linear-gradient(to right, var(--accent-dark), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .search-container {
+            position: relative;
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 40px 12px 16px;
+            border: none;
+            border-radius: 12px;
+            background: var(--card-bg);
+            box-shadow: 0 4px 12px var(--card-shadow);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 6px 16px var(--card-shadow);
+            transform: translateY(-2px);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .recipe-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--card-shadow);
+            transition: all 0.3s ease;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px var(--card-shadow);
+        }
+
+        .recipe-image {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .recipe-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .recipe-card:hover .recipe-image img {
+            transform: scale(1.05);
+        }
+
+        .recipe-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, var(--gradient-start), var(--gradient-middle));
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .recipe-content {
+            padding: 1.5rem;
+        }
+
+        .recipe-content h3 {
+            margin: 0 0 1rem;
+            font-size: 1.25rem;
+            color: var(--text-primary);
+        }
+
+        .recipe-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .recipe-date {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .recipe-description {
+            color: var(--text-secondary);
+            font-size: 0.925rem;
+            line-height: 1.6;
+            margin: 0 0 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .recipe-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-view {
+            padding: 0.5rem 1rem;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-view:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            background: var(--gray-100);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-secondary);
+        }
+
+        .btn-icon:hover {
+            background: var(--gray-200);
+            transform: translateY(-2px);
+            color: var(--accent);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--card-bg);
+            border-radius: 16px;
+            margin: 2rem auto;
+            max-width: 500px;
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin: 0 0 1rem;
+            color: var(--text-primary);
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+            margin: 0 0 2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .hero {
+                padding-top: 6rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-container {
+                max-width: none;
+            }
+
+            .recipes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>Bem-vindo ao Blog de Receitas!</h1>
+    <!-- Navegação do Cabeçalho -->
+    <header class="header">
+        <nav class="nav-container">
+            <a href="/" class="logo">
+                <i class="fas fa-utensils"></i>
+                Sabores da Casa
+            </a>
+            <div class="nav-links">
+                <% if (usuarioLogado) { %>
+                    <a href="/postar" class="nav-link"><i class="fas fa-plus"></i> Criar Receita</a>
+                    <a href="/receitas" class="nav-link"><i class="fas fa-book"></i> Minhas Receitas</a>
+                    <a href="/historico" class="nav-link"><i class="fas fa-history"></i> Meu Histórico</a>
+                    <a href="/logout" class="nav-link"><i class="fas fa-sign-out-alt"></i> Sair</a>
+                <% } else { %>
+                    <a href="/receitas" class="nav-link"><i class="fas fa-book"></i> Ver Receitas</a>
+                    <a href="/login" class="nav-link">Entrar</a>
+                    <a href="/cadastro" class="nav-link primary">Cadastrar-se</a>
+                <% } %>
+            </div>
+        </nav>
+    </header>
 
-    <% if (usuarioLogado) { %>
-        <p>Olá, <%= usuarioLogado %>! | 
-           <a href="/postar">Postar Receita</a> | 
-           <a href="/receitas">Ver Receitas</a> | 
-           <a href="/logout">Sair</a>
-        </p>
-    <% } else { %>
-        <p>
-           <a href="/cadastro">Cadastrar</a> | 
-           <a href="/login">Login</a> | 
-           <a href="/receitas">Ver Receitas</a>
-        </p>
-    <% } %>
+    <!-- Seção Principal -->
+    <section class="hero">
+        <h1>Seu Livro de Receitas Digital</h1>
+        <p>O lugar perfeito para guardar aquelas receitas especiais da família, compartilhar seus segredos culinários e descobrir novos sabores.</p>
+        <div class="hero-actions">
+            <% if (!usuarioLogado) { %>
+                <a href="/cadastro" class="btn btn-primary">Criar Meu Livro</a>
+                <a href="/receitas" class="btn btn-secondary">Ver Receitas</a>
+            <% } else { %>
+                <a href="/postar" class="btn btn-primary">Adicionar Receita</a>
+                <a href="/historico" class="btn btn-secondary">Ver Minhas Receitas</a>
+            <% } %>
+        </div>
+    </section>
 
+    <!-- Seção de Recursos -->
+    <section class="features">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3>Seu Livro de Receitas</h3>
+                <p>Guarde todas as suas receitas favoritas em um só lugar, de forma organizada e fácil de encontrar.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-share-alt"></i>
+                </div>
+                <h3>Compartilhe com a Família</h3>
+                <p>Compartilhe suas receitas especiais com amigos e familiares, mantendo vivas as tradições culinárias.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Acesse de Onde Estiver</h3>
+                <p>Suas receitas sempre disponíveis, seja no celular, tablet ou computador, quando precisar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Receitas Recentes -->
+    <section class="recent-recipes">
+        <div class="section-header">
+            <h2>Receitas Recentes</h2>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Buscar receitas..." class="search-input">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+        </div>
+
+        <div class="recipes-grid" id="recipesContainer">
+            <% if (receitasRecentes && receitasRecentes.length > 0) { %>
+                <% receitasRecentes.forEach(receita => { %>
+                    <div class="recipe-card" data-titulo="<%= receita.titulo.toLowerCase() %>">
+                        <div class="recipe-image">
+                            <% if (receita.imagem) { %>
+                                <img src="<%= receita.imagem %>" alt="<%= receita.titulo %>" loading="lazy">
+                            <% } else { %>
+                                <div class="recipe-placeholder">
+                                    <i class="fas fa-utensils"></i>
+                                </div>
+                            <% } %>
+                        </div>
+                        <div class="recipe-content">
+                            <h3><%= receita.titulo %></h3>
+                            <div class="recipe-meta">
+                                <span class="recipe-date">
+                                    <i class="far fa-calendar"></i>
+                                    <%= new Date(receita.createdAt).toLocaleDateString('pt-BR') %>
+                                </span>
+                            </div>
+                            <p class="recipe-description"><%= receita.descricao %></p>
+                            <div class="recipe-actions">
+                                <a href="/receitas/<%= receita.id %>" class="btn-view">Ver Receita</a>
+                                <% if (usuarioLogado && usuarioLogado.id === receita.autorId) { %>
+                                    <button class="btn-icon edit" title="Editar">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Nenhuma Receita Ainda</h3>
+                    <p>Seja o primeiro a compartilhar uma receita especial!</p>
+                    <a href="/postar" class="btn-primary">Criar Primeira Receita</a>
+                </div>
+            <% } %>
+        </div>
+    </section>
+
+    <script>
+        // Busca em tempo real
+        const searchInput = document.getElementById('searchInput');
+        const recipesContainer = document.getElementById('recipesContainer');
+        const recipeCards = document.querySelectorAll('.recipe-card');
+
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+
+            recipeCards.forEach(card => {
+                const titulo = card.dataset.titulo;
+                if (titulo.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Atalhos de teclado
+        document.addEventListener('keydown', function(e) {
+            if (e.target.tagName === 'INPUT') return;
+            
+            if (e.key === 'p' || e.key === 'P') {
+                window.location.href = '/postar';
+            } else if (e.key === 'r' || e.key === 'R') {
+                window.location.href = '/receitas';
+            } else if (e.key === 'h' || e.key === 'H') {
+                window.location.href = '/historico';
+            }
+        });
+    </script>
+
+    <script>
+        // Adicionar classe active no link atual
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.style.background = 'rgba(255, 107, 149, 0.1)';
+                    link.style.color = 'var(--accent)';
+                }
+            });
+        });
+    </script>
 </body>
 </html>

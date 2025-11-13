@@ -6,12 +6,19 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <h1>Cadastro de Usuário</h1>
-    <form action="/cadastro" method="POST">
-        <input type="text" name="usuario" placeholder="Nome de usuário" required><br><br>
-        <input type="password" name="senha" placeholder="Senha" required><br><br>
-        <button type="submit">Cadastrar</button>
-    </form>
-    <p>Já tem conta? <a href="/login">Login</a></p>
+    <div class="container fade-in">
+        <h1>Cadastro de Usuário</h1>
+        <form action="/cadastro" method="POST">
+            <div class="card">
+                <input type="text" name="usuario" placeholder="Nome de usuário" required style="width:100%; padding:10px; margin-bottom:8px; border-radius:6px; border:1px solid #e6e6e6">
+                <input type="password" name="senha" placeholder="Senha" required style="width:100%; padding:10px; border-radius:6px; border:1px solid #e6e6e6">
+                <div style="margin-top:12px; text-align:right">
+                    <button class="btn" type="submit">Cadastrar</button>
+                </div>
+            </div>
+        </form>
+        <p class="muted">Já tem conta? <a href="/login">Login</a></p>
+        <p class="muted"><a href="/">Voltar à Página Inicial</a></p>
+    </div>
 </body>
 </html>
